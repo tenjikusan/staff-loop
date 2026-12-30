@@ -1,0 +1,497 @@
+/* The reading pages share a measure, while each edition keeps its own type
+   and navigation. Scope all rules to the main element to leave site chrome alone. */
+body:is(.journal,.post,.policy) main {
+  --reader-display: 'DM', Arial, sans-serif;
+  --reader-weight: 730;
+  --reader-tracking: -.054em;
+  --reader-quiet: #545453;
+  --reader-link: #b22b12;
+  --reader-rule: #c4c4bf;
+  --reader-paper: #fcfcfa;
+  --reader-tint: #ececea;
+  --reader-radius: 14px;
+  --reader-gutter: clamp(20px, 5vw, 84px);
+  --reader-measure: 690px;
+  color: var(--ink);
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: clamp(22px, 3vw, 48px) var(--reader-gutter) clamp(64px, 9vw, 144px);
+  font: 430 clamp(17px, 1.4vw, 19px)/1.72 'DM', Arial, sans-serif;
+  letter-spacing: -.008em;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+body.D:is(.journal,.post,.policy) main {
+  --reader-display: 'Nunito', 'DM', sans-serif;
+  --reader-weight: 980;
+  --reader-tracking: -.047em;
+  --reader-quiet: #594b38;
+  --reader-link: #193e90;
+  --reader-rule: #cab778;
+  --reader-paper: #fffbed;
+  --reader-tint: #ffedb2;
+  --reader-radius: 26px;
+}
+body.F:is(.journal,.post,.policy) main {
+  --reader-display: 'Jakarta', 'DM', sans-serif;
+  --reader-weight: 800;
+  --reader-tracking: -.062em;
+  --reader-quiet: #505050;
+  --reader-link: #bd2917;
+  --reader-rule: #ccc;
+  --reader-paper: white;
+  --reader-tint: #fff2ee;
+  --reader-radius: 2px;
+}
+body:is(.journal,.post,.policy) main :is(.card,.panel,.paper,.legal,.legal-reading) {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  padding: 0;
+  margin: 0 auto;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+body:is(.journal,.post,.policy) main :is(h1,h2,h3) {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--reader-display);
+  line-height: 1.09;
+  letter-spacing: var(--reader-tracking);
+  font-weight: var(--reader-weight);
+  text-wrap: balance;
+  scroll-margin-top: 110px;
+}
+body:is(.journal,.post,.policy) main :is(p,ul,ol,figure) { margin: 0; }
+body:is(.journal,.post,.policy) main p { text-wrap: pretty; }
+body:is(.journal,.post,.policy) main a {
+  color: var(--reader-link);
+  text-decoration: underline;
+  text-decoration-thickness: .075em;
+  text-underline-offset: .18em;
+}
+body:is(.journal,.post,.policy) main a:hover { text-decoration-thickness: .14em; }
+body:is(.journal,.post,.policy) main :focus-visible {
+  outline: 3px solid var(--reader-link);
+  outline-offset: 5px;
+}
+
+/* Blog index. Each title links to its entire story, including the preview. */
+body.journal main { max-width: 1360px; }
+body.journal main .blog-masthead {
+  text-align: center;
+  padding-block: clamp(20px, 3.3vw, 48px) clamp(42px, 6vw, 96px);
+}
+body.journal main .blog-masthead h1 {
+  font-size: clamp(48px, 8.2vw, 120px);
+  line-height: 1.04;
+}
+body.journal main .blog-masthead p {
+  max-width: 42ch;
+  margin: 1em auto 0;
+  font-size: clamp(18px, 1.8vw, 24px);
+  line-height: 1.42;
+  letter-spacing: -.026em;
+  text-wrap: balance;
+}
+body.journal main .blog-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: clamp(30px, 6vw, 94px);
+  align-items: center;
+  padding-block: clamp(34px, 4.2vw, 72px);
+  border-top: 1px solid var(--reader-rule);
+}
+body.journal main .post-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+body.journal main .post-meta {
+  order: -1;
+  display: flex;
+  gap: .45em 1em;
+  align-items: baseline;
+  flex-wrap: wrap;
+  color: var(--reader-quiet);
+  font: 600 14px/1.45 'DM', Arial, sans-serif;
+  margin-bottom: 1.1em;
+  letter-spacing: 0;
+}
+body.journal main .post-meta span {
+  order: -1;
+  color: var(--reader-link);
+  font-weight: 700;
+}
+body.journal main .post-copy h2 {
+  font-size: clamp(32px, 3.1vw, 48px);
+  line-height: 1.12;
+}
+body.journal main .post-copy h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+body.journal main .post-copy h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--reader-radius);
+}
+body.journal main .post-copy h2 a:is(:hover,:focus-visible) {
+  text-decoration: underline;
+  text-decoration-thickness: .065em;
+  text-decoration-color: var(--reader-link);
+  text-underline-offset: .13em;
+}
+body.journal main .post-copy p { margin-top: 1.2em; line-height: 1.55; }
+body.journal main .blog-plate { min-width: 0; }
+body.journal main .blog-sheet {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: baseline;
+  gap: 14px;
+  color: var(--reader-quiet);
+  font-size: 14px;
+  line-height: 1.46;
+}
+body.journal main .blog-sheet > img {
+  grid-area: 1 / 1 / 2 / -1;
+  display: block;
+  width: 100%;
+  height: auto;
+  background: white;
+  border-radius: calc(var(--reader-radius) * .5);
+}
+body.journal main .blog-sheet > img[src*=".svg"] { padding: 3%; background: #242421; }
+body.journal main .plate-imprint {
+  color: var(--reader-link);
+  font-weight: 760;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+body.C.journal main .blog-masthead h1 span:last-child { color: var(--accent); }
+body.C.journal main .blog-sheet {
+  padding: clamp(14px, 1.6vw, 24px);
+  border: 1px solid #cbcbc8;
+  border-radius: 20px;
+  background: var(--reader-paper);
+  box-shadow: inset 0 2px white, 0 3px #d1d0cc, 0 4px #aaa9a4, 0 12px 21px -10px #25221e30;
+}
+body.C.journal main .blog-sheet > img { outline: 1px solid #0001; }
+body.D.journal main .blog-entry {
+  padding: clamp(24px, 4vw, 60px);
+  margin-bottom: clamp(16px, 2vw, 28px);
+  border: 0;
+  border-radius: clamp(26px, 3.5vw, 56px);
+  background: var(--reader-paper);
+}
+body.D.journal main .card:nth-child(3n) .blog-entry { background: #cbe5d1; }
+body.D.journal main .card:nth-child(3n+1) .blog-entry { background: #ffd0af; }
+body.D.journal main .post-meta span,
+body.D.post main .trail .tab span {
+  font: 600 22px/1 'Caveat', cursive;
+  color: #1c427e;
+}
+body.D.journal main .blog-sheet { color: #44382f; }
+body.F.journal main .blog-masthead { text-align: left; }
+body.F.journal main .blog-masthead p { margin-inline: 0; }
+body.F.journal main .blog-masthead h1 span:last-child {
+  display: inline-block;
+  position: relative;
+}
+body.F.journal main .blog-masthead h1 span:last-child::after {
+  content: '';
+  position: absolute;
+  left: -3%;
+  right: -5%;
+  bottom: -.16em;
+  height: .12em;
+  border-top: .055em solid var(--accent);
+  border-radius: 50%;
+  transform: rotate(-3deg);
+}
+body.F.journal main .blog-entry { border-color: var(--ink); }
+body.F.journal main .blog-sheet > img { outline: 1px solid var(--reader-rule); }
+body.F.journal main .plate-imprint {
+  font: 600 24px/1 'Caveat', cursive;
+  transform: rotate(-4deg);
+}
+
+/* Reading layout. A wider track fits diagrams, and a narrower one holds prose. */
+body:is(.post,.policy) main .card { max-width: 1050px; }
+body:is(.post,.policy) main .panel {
+  padding: clamp(24px, 3vw, 44px) clamp(26px, 5vw, 72px) clamp(44px, 6vw, 96px);
+  background: var(--reader-paper);
+  border-radius: var(--reader-radius);
+}
+body.C:is(.post,.policy) main .panel {
+  border: 1px solid #c9c9c4;
+  box-shadow: inset 0 2px white, 0 3px #d1d0cc, 0 4px #aaa9a4, 0 14px 30px -18px #25221e55;
+}
+body.D:is(.post,.policy) main .panel { border-radius: clamp(28px, 3.5vw, 56px); }
+body.F:is(.post,.policy) main .panel { padding-top: 0; }
+body:is(.post,.policy) main :is(.trail,.legal-top) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  border-bottom: 1px solid var(--reader-rule);
+  padding-bottom: clamp(16px, 2vw, 27px);
+  margin-bottom: clamp(30px, 5vw, 68px);
+  font-size: 15px;
+  line-height: 1.35;
+}
+body:is(.post,.policy) main .tab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .2em .45em;
+}
+body:is(.post,.policy) main .tab b {
+  color: var(--ink);
+  font: var(--reader-weight) 20px/1.2 var(--reader-display);
+  letter-spacing: -.04em;
+}
+body:is(.post,.policy) main .tab span { color: var(--reader-quiet); }
+body.policy main .legal-others {
+  display: flex;
+  position: static;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+body:is(.post,.policy) main :is(.trail,.legal-others,.back) a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  font-weight: 680;
+}
+body.C:is(.post,.policy) main :is(.trail,.legal-others,.back) a {
+  padding: 8px 15px;
+  background: white;
+  border: 1px solid #d3d2cf;
+  border-radius: 9px;
+  box-shadow: inset 0 -3px #f0efec, 0 2px #cecdc9, 0 4px 8px #0001;
+  color: var(--ink);
+  text-decoration: none;
+}
+body.C:is(.post,.policy) main :is(.trail,.legal-others,.back) a:hover { color: var(--reader-link); }
+body.C:is(.post,.policy) main :is(.trail,.legal-others,.back) a:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 -2px #eee;
+}
+body.C.policy main .legal-others { gap: 12px; }
+body.F:is(.post,.policy) main :is(.trail,.legal-top) { border-color: var(--ink); }
+body.F:is(.post,.policy) main .tab b {
+  font: 600 28px/1 'Caveat', cursive;
+  color: var(--reader-link);
+  transform: rotate(-3deg);
+  letter-spacing: 0;
+}
+body:is(.post,.policy) main :is(.paper,.legal) > * {
+  max-width: var(--reader-measure);
+  margin: 1em auto 0;
+}
+body:is(.post,.policy) main :is(.paper,.legal) > h1 {
+  max-width: 880px;
+  margin-top: 0;
+  font-size: clamp(40px, 5.1vw, 76px);
+  line-height: 1.06;
+}
+body:is(.post,.policy) main :is(.paper,.legal) > .dek {
+  max-width: 770px;
+  margin-top: 1em;
+  font-size: clamp(20px, 1.85vw, 26px);
+  letter-spacing: -.023em;
+  line-height: 1.42;
+  font-weight: 490;
+  text-wrap: pretty;
+}
+body:is(.post,.policy) main :is(.paper,.legal) > :is(.byline,.updated) {
+  margin-top: 1.5em;
+  margin-bottom: clamp(30px, 4vw, 57px);
+  color: var(--reader-quiet);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+body:is(.C,.D):is(.post,.policy) main :is(.paper,.legal) > :is(h1,.dek,.byline,.updated) {
+  text-align: center;
+  text-wrap: balance;
+}
+body.F:is(.post,.policy) main :is(.paper,.legal) > :is(h1,.dek,.byline,.updated) {
+  margin-left: 0;
+}
+body.F:is(.post,.policy) main :is(.paper,.legal) > :is(.byline,.updated) {
+  max-width: none;
+  padding-bottom: 2.2em;
+  border-bottom: 1px solid var(--ink);
+}
+body:is(.post,.policy) main :is(.paper,.legal) > h2 {
+  margin-top: 1.75em;
+  font-size: clamp(28px, 2.55vw, 38px);
+  line-height: 1.18;
+  letter-spacing: -.04em;
+}
+body.policy main .legal > h3 {
+  margin-top: 1.65em;
+  font-size: clamp(22px, 1.8vw, 26px);
+  line-height: 1.27;
+  letter-spacing: -.03em;
+}
+body:is(.post,.policy) main :is(.paper,.legal) > :is(h2,h3) + p { margin-top: .75em; }
+body:is(.post,.policy) main :is(ol,ul) { padding-left: 1.35em; }
+body:is(.post,.policy) main li { padding-left: .3em; }
+body:is(.post,.policy) main li + li { margin-top: .6em; }
+body:is(.post,.policy) main li::marker { color: var(--reader-link); font-weight: 680; }
+body:is(.post,.policy) main :is(.paper,.legal) > :is(.abstract,.thm,.summary) {
+  padding: clamp(18px, 2vw, 32px);
+  background: var(--reader-tint);
+  border-radius: var(--reader-radius);
+  font-size: .95em;
+  line-height: 1.62;
+  margin-block: 1.75em;
+}
+body.F:is(.post,.policy) main :is(.paper,.legal) > :is(.abstract,.thm,.summary) {
+  border-left: 3px solid var(--accent);
+}
+body:is(.post,.policy) main :is(.summary,.thm) > * + * { margin-top: .75em; }
+body.policy main .legal :target { color: var(--reader-link); }
+body.post main .paper h2 .n { color: var(--reader-link); margin-right: .38em; }
+body.post main .paper .term { font-weight: 550; }
+body.post main .paper .by { color: var(--reader-quiet); }
+body.post main .paper .qed { white-space: nowrap; }
+body.post main .paper .refs { font-size: .91em; line-height: 1.56; }
+body.post main .paper .back { padding-top: 1.4em; margin-top: 2.5em; border-top: 1px solid var(--reader-rule); }
+body.post main .paper .back a::before { content: '←'; margin-right: .4em; }
+
+/* Tables and formulas can pan independently without widening the document. */
+body:is(.post,.policy) main :is(.paper,.legal) :is(.table-wrap,.table-scroll,.scroll,.katex-display) {
+  display: block;
+  max-width: 100%;
+  overflow: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+}
+body:is(.post,.policy) main :is(.paper,.legal) :is(.table-wrap,.table-scroll) {
+  margin-block: 2em;
+  border: 1px solid var(--reader-rule);
+  border-radius: var(--reader-radius);
+}
+body:is(.post,.policy) main table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: collapse;
+  font-size: clamp(15px, 1.22vw, 17px);
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+body:is(.post,.policy) main :is(th,td) {
+  padding: .85em 1em;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--reader-rule);
+}
+body:is(.post,.policy) main tbody tr:last-child > * { border-bottom: 0; }
+body:is(.post,.policy) main th { font-weight: 720; background: var(--reader-tint); }
+body.policy main tbody th { width: 29%; }
+body.policy main .blank { color: var(--reader-quiet); font-style: italic; }
+body.policy main table:has(td:nth-child(3)) { min-width: 570px; }
+body.post main table.data { min-width: 500px; overflow-wrap: normal; }
+body.post main table.data .n { text-align: right; }
+body.post main table.data .k { font-weight: 700; }
+body.post main .paper .katex-display { padding-block: .35em; }
+body.post main .paper .katex { font-size: 1.06em; overflow-wrap: normal; }
+body.post main .paper math[display="block"] { overflow-x: auto; padding-block: .6em; }
+
+/* Evidence and diagrams. Gold marks the critical path named in the papers. */
+body.post main .paper > figure { max-width: 100%; margin-block: clamp(32px, 4vw, 54px); }
+body.post main .paper figure .scroll {
+  border: 1px solid var(--reader-rule);
+  border-radius: var(--reader-radius);
+}
+body.post main .paper figure .scroll > :is(img,svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+body.post main .paper figcaption {
+  margin: 1em auto 0;
+  max-width: var(--reader-measure);
+  color: var(--reader-quiet);
+  font-size: clamp(14px, 1.18vw, 16px);
+  line-height: 1.52;
+}
+body.post main .paper figure .scroll > svg {
+  --rule: #a69d8b;
+  --gold: #edc880;
+  min-width: 670px;
+  padding: 2%;
+  background: #242421;
+  letter-spacing: 0;
+}
+body.post main .paper .g-edge { fill: none; stroke: var(--rule); stroke-width: 2; }
+body.post main .paper .g-edge.crit { stroke: var(--gold); stroke-width: 4; }
+body.post main .paper .g-node { fill: #242421; stroke: #bcb5a6; stroke-width: 2; }
+body.post main .paper .g-node.hub { fill: #494740; stroke: #f4f1e9; }
+body.post main .paper .g-bar { fill: #44433e; stroke: #aaa496; stroke-width: 1.3; }
+body.post main .paper :is(.g-node,.g-bar).crit { fill: #594424; stroke: var(--gold); }
+body.post main .paper .g-name { fill: #fffaf1; text-anchor: middle; font: italic 23px Georgia, serif; }
+body.post main .paper .g-dur { fill: #d5d2c9; font: 15px monospace; }
+body.post main .paper .g-dur:not([text-anchor]) { text-anchor: middle; }
+body.post main .paper .g-text { fill: #ebe8de; font: 16px 'DM', Arial, sans-serif; }
+body.post main .paper .g-text.strong { fill: var(--gold); font-weight: 700; }
+body.post main .paper .g-axis { fill: none; stroke: var(--rule); stroke-width: 1.4; }
+body.post main .paper .g-mark { fill: none; stroke: var(--gold); stroke-width: 1.6; }
+body.post main .paper .g-mark.dash { stroke-dasharray: 5 5; }
+body.post main .paper .g-area { stroke: var(--gold); stroke-width: 2; fill: #58482d; }
+body.post main .paper .g-line { stroke: var(--gold); stroke-width: 3; fill: none; }
+
+@media (min-width: 850px) {
+  body.D.journal main .card:nth-child(odd) .blog-plate { grid-column: 1; grid-row: 1; }
+}
+@media (max-width: 849px) {
+  body.journal main { max-width: 690px; }
+  body.journal main .blog-entry { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  body.journal main .post-meta { margin-bottom: 12px; }
+  body.journal main .post-copy p { margin-top: .8em; }
+  body.journal main .blog-masthead h1 { font-size: clamp(42px, 10.5vw, 78px); }
+  body:is(.post,.policy) main { padding-inline: 2.5vw; }
+  body:is(.post,.policy) main .panel { padding-inline: clamp(20px, 4vw, 32px); }
+}
+@media (max-width: 560px) {
+  body.journal main .blog-sheet { gap: 10px; }
+  body.journal main .post-meta { font-size: 13px; }
+  body.D.journal main { padding-inline: 14px; }
+  body.D.journal main .blog-entry { padding: 24px 20px; }
+  body.D.journal main .post-meta { column-gap: .75em; }
+  body:is(.post,.policy) main { padding-top: 12px; }
+  body:is(.post,.policy) main :is(.paper,.legal) > h1 { font-size: clamp(32px, 9.5vw, 42px); }
+  body:is(.post,.policy) main :is(.trail,.legal-top) { font-size: 14px; column-gap: 12px; }
+  body:is(.post,.policy) main .tab b { font-size: 18px; }
+  body.D.post main .trail .tab span { font-size: 19px; }
+  body.C:is(.post,.policy) main :is(.trail,.legal-others) a { padding-inline: 10px; }
+  body.C.policy main .legal-others { gap: 9px; }
+  body:is(.post,.policy) main :is(th,td) { padding: .65em; }
+  body.policy main tbody th { width: 36%; }
+  body.post main .paper figure .scroll > img { min-width: 540px; }
+}
+@media print {
+  body:is(.journal,.post,.policy) main { padding: 0; font-size: 11pt; }
+  body:is(.journal,.post,.policy) main :is(.panel,.blog-sheet) {
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+  }
+  body:is(.post,.policy) main :is(.trail,.legal-top,.back) { display: none; }
+  body:is(.post,.policy) main :is(h1,h2,h3) { break-after: avoid; }
+  body:is(.post,.policy) main :is(figure,tr,.thm) { break-inside: avoid; }
+  body.post main .paper figure .scroll > :is(img,svg) { min-width: 0; print-color-adjust: exact; }
+}

@@ -68,12 +68,6 @@ a.brand,.top a{text-decoration:none}
 .envelope:before,.envelope:after{position:absolute;content:"";height:.27vw;width:56%;top:2%;background:#090909;border-radius:10px;transform-origin:left;transform:rotate(26deg);left:0}
 .envelope:after{inset:2% 0 auto auto;transform-origin:right;transform:rotate(-26deg)}
 .rgt{right:0;transform:rotate(.9deg)}.lft{left:0;transform:rotate(-1deg)}
-.wire{position:absolute;width:10%;height:23%;border:solid #151515;border-width:.22vw .22vw 0 0;border-radius:0 100% 0 0;pointer-events:none}
-.wire:after{content:"";position:absolute;right:-.46vw;bottom:.12vw;width:.8vw;height:.8vw;border:solid #111;border-width:0 .24vw .24vw 0;transform:rotate(45deg)}
-.w1{left:18%;top:20%;transform:rotate(180deg) scaleY(-1) rotate(90deg);width:10%;height:28%}.w2{left:18%;top:54%;width:9%;height:18%;transform:skewX(12deg)}
-.w3{left:50%;top:14%;width:31%;height:29%}.w4,.w5{left:39%;top:46%;width:14%;height:19%;border-width:0 .22vw .22vw 0;border-radius:0 0 100% 0}
-.w4:after,.w6:after{top:0;bottom:auto;transform:rotate(225deg)}.w5{transform:scaleY(-1);top:65%}
-.w6,.w7{left:71%;width:10.5%;top:47%;height:9%}.w6{top:56%;height:22%;border-width:0 .22vw .22vw 0;border-radius:0 0 100% 0}
 .mapBottom{display:flex;justify-content:space-between;font-weight:650;border-top:1px solid;padding-top:1vw;font-size:1.65vw;letter-spacing:-.03em}
 .mapBottom a{text-decoration:none}.mapBottom span{margin:0 1vw}
 
@@ -187,3 +181,34 @@ body{font-size:16px;--pad:20px}.top{min-height:74px;font-size:14px;gap:12px}.qui
 }
 
 .top .brand,.foot .brand{white-space:nowrap}.D .top .brand,.F .top .brand{padding:0 .04em}.foot .brand{align-self:flex-start}
+
+/* Each route is drawn over the measured nodes, never over the labels. */
+.map > .routes{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;fill:none;stroke:#181714;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+@media(min-width:651px){
+ .network .map{height:29.5vw}
+ .map .sam{top:2%;left:27%}
+ .map .emma{top:49%;left:27%}
+ .map .emma .sketch{width:9.6vw}
+ .map .paul{top:28%;left:55%}
+ .map .alice{top:63%;left:55%}
+ .map .envelope{width:17.7%;height:29%;top:39%;font-size:1.29vw;padding-bottom:1.03vw;transform:none}
+ .map .envelope:before,.map .envelope:after{width:56%;top:2%;height:.24vw}
+ .map .envelope{border-width:.28vw}
+ .network .mapBottom{margin-top:.4vw}
+}
+@media(max-width:650px){
+ .network .map{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto auto;gap:38px 6px;align-items:start}
+ .network .mapCell{align-self:start}
+ .network .map .lft,.network .map .rgt{width:79%;align-self:center}
+ .network .map .sam{grid-column:1;grid-row:2}
+ .network .map .emma{grid-column:2 / 4;grid-row:2}
+ .network .map .paul{grid-column:2;grid-row:3}
+ .network .map .alice{grid-column:3;grid-row:3}
+ .network .map .rgt{grid-row:4}
+ .network .mapCell b{font-size:clamp(15px,4.5vw,20px)}
+ .network .map .sketch{width:clamp(55px,17vw,88px)}
+ .network .map .envelope{transform:none}
+ .mapBottom div{display:flex;flex-direction:column}
+ .mapBottom span{display:none}
+ .mapBottom{align-items:center}
+}

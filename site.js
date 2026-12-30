@@ -29,8 +29,69 @@ const stories=[
 ]
 function mapArt(){
  const [topic,req,a,t,b,u,result,dest]=stories[scene]
- return `<div class="map"><div class="mapCell envelope lft">You · ${req}</div><div class="mapCell sam">${art(0)}<span><b>Sam</b>Your teammate</span></div>${link(people[0].slug,art(1)+'<span><b>Emma</b>AI assistant</span>','mapCell emma')}${link(person(a).slug,art(2)+`<span><b>${a}</b>${t}</span>`,'mapCell paul')}${link(person(b).slug,art(3)+`<span><b>${b}</b>${u}</span>`,'mapCell alice')}${link(dest,'Reply all · '+result,'mapCell envelope rgt')}<i class="wire w1"></i><i class="wire w2"></i><i class="wire w3"></i><i class="wire w4"></i><i class="wire w5"></i><i class="wire w6"></i><i class="wire w7"></i></div><div class="mapBottom"><div>Example thread <span>/</span> ${link(dest,topic)}</div><button id="nextStory">Next example →</button></div>`
+ return `<div class="map"><div class="mapCell envelope lft">You · ${req}</div><div class="mapCell sam">${art(0)}<span><b>Sam</b>Your teammate</span></div>${link(people[0].slug,art(1)+'<span><b>Emma</b>AI assistant</span>','mapCell emma')}${link(person(a).slug,art(2)+`<span><b>${a}</b>${t}</span>`,'mapCell paul')}${link(person(b).slug,art(3)+`<span><b>${b}</b>${u}</span>`,'mapCell alice')}${link(dest,'Reply all · '+result,'mapCell envelope rgt')}<svg class="routes" aria-hidden="true" focusable="false"></svg></div><div class="mapBottom"><div>Example thread <span>/</span> ${link(dest,topic)}</div><button id="nextStory">Next example →</button></div>`
 }
+function watchMap(){
+ const map=document.querySelector('#networkMap .map')
+ if(!map)return
+ let paths=map.querySelector('svg.routes')
+ const ns='http://www.w3.org/2000/svg'
+ function draw(){
+  if(!map.isConnected)return
+  const box=map.getBoundingClientRect()
+  if(!box.width||!box.height)return
+  const w=box.width,h=box.height, mobile=matchMedia('(max-width:650px)').matches
+  const scale=mobile?1:Math.max(.68,Math.min(1.55,w/1310))
+  const unit=mobile?7:9.5*scale
+  const edge=(who,x,y,dx=0,dy=0)=>{
+   const b=map.querySelector('.'+who).getBoundingClientRect()
+   return [b.left-box.left+x*b.width+dx*scale,b.top-box.top+y*b.height+dy*scale]
+  }
+  const lines=[]
+  // Anchor both the open tip and its tangent to the same curve endpoint.
+  function connect(start,end,axis,shape=.46){
+   const [a,b]=start,[x,y]=end
+   const along=axis==='x',delta=along?x-a:y-b
+   const dir=Math.sign(delta), bend=Math.abs(delta)*shape*dir
+   const mid1=along?[a+bend,b]:[a,b+bend],mid2=along?[x-bend,y]:[x,y-bend]
+   const len=Math.min(unit,Math.abs(delta)*.36)
+   const wing=(side)=>along?[x-dir*len,y+side*len*.68]:[x+side*len*.68,y-dir*len]
+   lines.push('M'+start+' C'+mid1+' '+mid2+' '+end+' M'+wing(-1)+' L'+end+' L'+wing(1))
+  }
+  if(!mobile){
+   connect(edge('lft',1,.33,6),edge('sam .sketch',.21,.52,-6),'x')
+   connect(edge('lft',1,.65,6),edge('emma .sketch',.085,.53,-8),'x')
+   connect(edge('sam',1,.5,15),edge('rgt',0,.15,-10),'x',.54)
+   connect(edge('emma .sketch',.91,.45,7),edge('paul .sketch',.12,.53,-5),'x')
+   connect(edge('emma .sketch',.91,.59,7),edge('alice .sketch',.13,.52,-6),'x')
+   connect(edge('paul',1,.52,13),edge('rgt',0,.48,-10),'x')
+   connect(edge('alice',1,.50,13),edge('rgt',0,.82,-10),'x')
+  }else{
+   connect(edge('lft',.27,1,0,4),edge('sam .sketch',.5,.07,0,-5),'y')
+   connect(edge('lft',.73,1,0,4),edge('emma .sketch',.5,.16,0,-4),'y')
+   connect(edge('sam',.5,1,0,6),edge('rgt',.12,0,0,-6),'y')
+   connect(edge('emma',.40,1,0,5),edge('paul .sketch',.5,.18,0,-5),'y')
+   connect(edge('emma',.60,1,0,5),edge('alice .sketch',.5,.13,0,-5),'y')
+   connect(edge('paul',.5,1,0,5),edge('rgt',.5,0,0,-6),'y')
+   connect(edge('alice',.5,1,0,5),edge('rgt',.88,0,0,-6),'y')
+  }
+  paths.setAttribute('viewBox','0 0 '+w+' '+h)
+  paths.setAttribute('stroke-width',mobile?1.9:2.55*scale)
+  paths.replaceChildren(...lines.map(line=>{
+    let p=document.createElementNS(ns,'path')
+    p.setAttribute('d',line);return p
+  }))
+ }
+ draw()
+ if(typeof ResizeObserver!=='undefined'){
+  mapObserver=new ResizeObserver(draw)
+  mapObserver.observe(map)
+  map.querySelectorAll('.mapCell').forEach(el=>mapObserver.observe(el))
+ }
+ if(document.fonts)document.fonts.ready.then(draw)
+}
+let mapObserver
+
 function drawHero(){return `<section class="hero network"><h1>Keep your team<br>in the loop.</h1><p>Cc Emma on a work email. She brings in AI specialists, and everyone gets the work in one thread.</p>${action('start','Email Emma')}<div id="networkMap">${mapArt()}</div></section>`}
 const tabs=(items,index,label,cb)=>`<nav aria-label="${label}" class="tabs">${series(items,(item,i)=>{const [s,t]=cb(item,i);return `<a href="#${s}" ${i===index?'aria-current="page"':''}>${E(t)}</a>`})}</nav>`
 function multi(i=0,own=false){
@@ -105,6 +166,7 @@ function display(s,notify=true){
  try{s=decodeURIComponent(s)}catch{s='home'}
  if(!slugList.has(s))s='home'
  current=s
+ mapObserver?.disconnect()
  let part=s.split('/')[0]
  document.body.className=style+' '+(s==='blog'?'journal':part==='blog'?'post':['privacy','terms','dpa'].includes(part)?'policy':'designed')+(s==='home'?' landing':'')
  document.title=routes.find(r=>r[0]===s)[1]+' · Staff Loop'
@@ -119,7 +181,8 @@ function display(s,notify=true){
    try{await navigator.clipboard.writeText('hi@staff.host');b.textContent='Copied'}catch{let r=document.createRange();r.selectNodeContents($('.startBar b'));let x=getSelection();x.removeAllRanges();x.addRange(r);b.textContent='Address selected'}
  }
  if($('.replay-call'))$('.replay-call').onclick=()=>{clearInterval(timer);let lines=$$('.said .line,.said-notes'),n=0;for(let el of lines)el.hidden=true;let tick=()=>{if(lines[n])lines[n++].hidden=false;if(n===lines.length)clearInterval(timer)};timer=setInterval(tick,1100);tick()}
- if($('#nextStory'))$('#networkMap').onclick=e=>{if(e.target.closest('#nextStory')){scene=(scene+1)%stories.length;$('#networkMap').innerHTML=mapArt();$('#nextStory').focus({preventScroll:true})}}
+ watchMap()
+ if($('#nextStory'))$('#networkMap').onclick=e=>{if(e.target.closest('#nextStory')){scene=(scene+1)%stories.length;mapObserver?.disconnect();$('#networkMap').innerHTML=mapArt();watchMap();$('#nextStory').focus({preventScroll:true})}}
  if(s==='privacy/delete'||s==='dpa/sub-processors')document.getElementById(s.split('/')[1])?.scrollIntoView()
  else window.scrollTo(0,0)
  if(notify)send('navigated',{slug:s})
